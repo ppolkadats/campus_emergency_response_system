@@ -27,7 +27,7 @@ This system records reported incidents, prioritizes emergency cases, manages res
 - GitHub
 
 ## Team Members
-- Paul Gabison
+- Paul Mcartney Gabison
 - Athena Mae Aranas
 - Charles Sven Obida
 
