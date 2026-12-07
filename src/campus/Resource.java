@@ -1,20 +1,23 @@
 package campus;
 
-public class Responder {
+public class Resource {
 
     private int id;
     private String name;
-    private String specialization;
-    private String location;
-    private boolean available;
+    private int totalQuantity;
+    private int availableQuantity;
 
-    public Responder(int id, String name, String specialization,
-                     String location, boolean available) {
+    public Resource(int id, String name, int quantity) {
+        if (quantity < 0) {
+            throw new IllegalArgumentException(
+                "Quantity cannot be negative."
+            );
+        }
+
         this.id = id;
         this.name = name;
-        this.specialization = specialization;
-        this.location = location;
-        this.available = available;
+        this.totalQuantity = quantity;
+        this.availableQuantity = quantity;
     }
 
     public int getId() {
@@ -25,23 +28,30 @@ public class Responder {
         return name;
     }
 
-    public String getSpecialization() {
-        return specialization;
+    public int getTotalQuantity() {
+        return totalQuantity;
     }
 
-    public String getLocation() {
-        return location;
+    public int getAvailableQuantity() {
+        return availableQuantity;
     }
 
-    public boolean isAvailable() {
-        return available;
+    public boolean reserve(int quantity) {
+        if (quantity <= 0 || quantity > availableQuantity) {
+            return false;
+        }
+
+        availableQuantity -= quantity;
+        return true;
     }
 
-    public void setAvailable(boolean available) {
-        this.available = available;
-    }
+    public boolean release(int quantity) {
+        if (quantity <= 0 ||
+            quantity > totalQuantity - availableQuantity) {
+            return false;
+        }
 
-    public void setLocation(String location) {
-        this.location = location;
+        availableQuantity += quantity;
+        return true;
     }
 }
