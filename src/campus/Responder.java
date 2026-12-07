@@ -9,12 +9,12 @@ public class Responder {
     private boolean available;
 
     public Responder(int id, String name, String specialization,
-                     String location, boolean available) {
+                     String location) {
         this.id = id;
         this.name = name;
         this.specialization = specialization;
         this.location = location;
-        this.available = available;
+        this.available = true;
     }
 
     public int getId() {
