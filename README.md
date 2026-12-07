@@ -20,6 +20,7 @@ This system records reported incidents, prioritizes emergency cases, manages res
 - Sorting and searching algorithms
 
 ## Technologies
+
 - Java
 - JDK 11 or later
 - Visual Studio Code
@@ -27,11 +28,11 @@ This system records reported incidents, prioritizes emergency cases, manages res
 - GitHub
 
 ## Team Members
+
 - Paul Mcartney Gabison
 - Athena Mae Aranas
 - Charles Sven Obida
 
 ## Project Status
 
-Currently under development as a DATA STRUCTURES final project.
-
+Currently under development as a final project.
