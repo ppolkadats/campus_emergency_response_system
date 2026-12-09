@@ -58,6 +58,7 @@ public class ConsoleMenu {
             System.out.println("3. View Responders");
             System.out.println("4. View Resources");
             System.out.println("5. View Action History");
+            System.out.println("6. Search Incident by ID");
             System.out.println("0. Exit");
             System.out.print("Enter your choice: ");
 
@@ -84,6 +85,10 @@ public class ConsoleMenu {
                 case "5":
                     System.out.println("\n=====ACTION HISTORY=====");
                    actionHistory.displayHistory();
+                    break;
+
+                case "6":
+                    SearchIncident();
                     break;
 
                 case "0":
@@ -247,4 +252,36 @@ public class ConsoleMenu {
             return -1;
         }
     }
+
+    public void SearchIncident() {
+        System.out.println("\n===== SEARCH INCIDENT =====");
+        
+        System.out.print("Enter incident ID to search: ");
+        int id = readNumber();
+
+        if (id <= 0) {
+            System.out.println("Incident ID must be a positive number!");
+            return;
+        }
+
+        Incident result = SequentialSearch.searchById(incidents, id);
+
+        if (result != null) {
+            System.out.println("Incident found:");
+            System.out.println("ID: " + result.getId());
+            System.out.println("Description: " + result.getDescription());
+            System.out.println("Severity: " + result.getSeverity());
+            System.out.println("Location: " + result.getLocation());
+            System.out.println("Status: " + result.getStatus());
+           
+            result.displayTimeline();
+        } else {
+            System.out.println("No incident found with ID: " + id);
+        }
+    }
+
+
+
+
+
 }
