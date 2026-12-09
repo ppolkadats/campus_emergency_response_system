@@ -105,12 +105,19 @@ public class ConsoleMenu {
         System.out.print("Enter incident ID: ");
         int id = readNumber();
 
+            // check if the ID is a positive number or valid
+         if (id <= 0) {
+                System.out.println("Incident ID must be a positive number!");
+                return;
+            }
+
         // Check if the ID already exists
-        for (Incident incident : incidents) {
+      for (Incident incident : incidents) {
             if (incident.getId() == id) {
                 System.out.println("Incident ID already exists!");
                 return;
             }
+
         }
 
         System.out.print("Enter description: ");
@@ -144,8 +151,9 @@ public class ConsoleMenu {
         }
 
         Incident newIncident = new Incident(
-            id, description, severity, location
-        );
+            id, description, severity, location);
+
+        newIncident.addTimelineEvent("Incident Reported");
 
         incidents.add(newIncident);
 
@@ -174,6 +182,8 @@ public class ConsoleMenu {
                         + incident.getLocation());
                 System.out.println("Status: "
                         + incident.getStatus());
+
+                     incident.displayTimeline();   
                 System.out.println("-------------------------");
             }
         }

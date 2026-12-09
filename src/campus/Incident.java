@@ -2,6 +2,8 @@ package campus;
 
 public class Incident {
 
+    private CustomLinkedList timeline = new CustomLinkedList(); 
+
   //This stores
     private int id;
     private String description;
@@ -17,6 +19,15 @@ public class Incident {
         this.location = location;
         this.status = "REPORTED";
     }
+   
+    public void addTimelineEvent(String event) {
+        timeline.add(event);
+    }
+
+        public void displayTimeline() {
+        System.out.println("===== INCIDENT #" + id + " TIMELINE =====");
+        timeline.displayTimeline();
+        }
 
     public int getId() {
         return id;
