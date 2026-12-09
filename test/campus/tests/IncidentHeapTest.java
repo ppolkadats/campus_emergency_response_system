@@ -1,107 +1,101 @@
-package campus;
+package campus.tests;
 
-import java.util.ArrayList;
+import campus.Incident;
+import campus.IncidentHeap;
 import java.util.NoSuchElementException;
 
-public class IncidentHeap {
+public class IncidentHeapTest {
 
-    private ArrayList<Incident> heap;
+    private static int passed = 0;
+    private static int failed = 0;
 
-    public IncidentHeap() {
-        heap = new ArrayList<>();
+    public static void main(String[] args) {
+        System.out.println("=== Running IncidentHeap Tests ===");
+
+        testNormalPriorityOrder();
+        testBoundarySingleItemAndReuse();
+        testInvalidEmptyOperations();
+        testInvalidNullInsert();
+
+        System.out.println("==================================");
+        System.out.println("Passed: " + passed + " | Failed: " + failed);
     }
 
-    public void insert(Incident incident) {
-        if (incident == null) {
-            throw new IllegalArgumentException("Incident cannot be null.");
+    private static void testNormalPriorityOrder() {
+        IncidentHeap heap = new IncidentHeap();
+        Incident i1 = new Incident(101, "Broken window", 2, "Library");
+        Incident i2 = new Incident(102, "Chemical spill", 5, "Science Lab");
+        Incident i3 = new Incident(103, "Sprained ankle", 3, "Gym");
+        Incident i4 = new Incident(104, "Gas leak", 5, "Canteen");
+
+        heap.insert(i1);
+        heap.insert(i2);
+        heap.insert(i3);
+        heap.insert(i4);
+
+        check(heap.size() == 4, "Normal: size should be 4");
+        check(heap.peek().getId() == 102, "Normal: peek should return ID 102 (severity 5, lower ID)");
+        check(heap.extractMax().getId() == 102, "Normal: 1st extract should be 102");
+        check(heap.extractMax().getId() == 104, "Normal: 2nd extract should be 104 (severity 5 tie-breaker)");
+        check(heap.extractMax().getId() == 103, "Normal: 3rd extract should be 103 (severity 3)");
+        check(heap.extractMax().getId() == 101, "Normal: 4th extract should be 101 (severity 2)");
+        check(heap.isEmpty(), "Normal: heap should be empty after all extracts");
+    }
+
+    private static void testBoundarySingleItemAndReuse() {
+        IncidentHeap heap = new IncidentHeap();
+        check(heap.isEmpty() && heap.size() == 0, "Boundary: new heap starts empty");
+
+        Incident only = new Incident(201, "Power outage", 4, "Admin");
+        heap.insert(only);
+        check(heap.size() == 1, "Boundary: size is 1 after single insert");
+        check(heap.extractMax().getId() == 201, "Boundary: extract returns single item");
+        check(heap.isEmpty(), "Boundary: heap is empty again");
+
+        Incident next = new Incident(202, "Water leak", 1, "Gate 1");
+        heap.insert(next);
+        check(heap.peek().getId() == 202 && heap.size() == 1, "Boundary: heap works after being emptied");
+    }
+
+    private static void testInvalidEmptyOperations() {
+        IncidentHeap heap = new IncidentHeap();
+
+        boolean extractThrew = false;
+        try {
+            heap.extractMax();
+        } catch (NoSuchElementException e) {
+            extractThrew = true;
         }
-        heap.add(incident);
-        moveUp(heap.size() - 1);
-    }
+        check(extractThrew, "Invalid: extractMax on empty heap throws NoSuchElementException");
 
-    public Incident extractMax() {
-        if (heap.isEmpty()) {
-            throw new NoSuchElementException("Heap is empty.");
+        boolean peekThrew = false;
+        try {
+            heap.peek();
+        } catch (NoSuchElementException e) {
+            peekThrew = true;
         }
+        check(peekThrew, "Invalid: peek on empty heap throws NoSuchElementException");
+    }
 
-        Incident top = heap.get(0);
-        Incident last = heap.remove(heap.size() - 1);
+    private static void testInvalidNullInsert() {
+        IncidentHeap heap = new IncidentHeap();
 
-        if (!heap.isEmpty()) {
-            heap.set(0, last);
-            moveDown(0);
+        boolean nullThrew = false;
+        try {
+            heap.insert(null);
+        } catch (IllegalArgumentException e) {
+            nullThrew = true;
         }
-
-        return top;
+        check(nullThrew, "Invalid: insert(null) throws IllegalArgumentException");
     }
 
-    public Incident peek() {
-        if (heap.isEmpty()) {
-            throw new NoSuchElementException("Heap is empty.");
+    private static void check(boolean condition, String testName) {
+        if (condition) {
+            System.out.println("[PASS] " + testName);
+            passed++;
+        } else {
+            System.out.println("[FAIL] " + testName);
+            failed++;
         }
-        return heap.get(0);
-    }
-
-    public boolean isEmpty() {
-        return heap.isEmpty();
-    }
-
-    public int size() {
-        return heap.size();
-    }
-
-    public Incident[] toArray() {
-        Incident[] list = new Incident[heap.size()];
-        for (int i = 0; i < heap.size(); i++) {
-            list[i] = heap.get(i);
-        }
-        return list;
-    }
-
-    private void moveUp(int index) {
-        while (index > 0) {
-            int parentIndex = (index - 1) / 2;
-            if (isMoreUrgent(heap.get(index), heap.get(parentIndex))) {
-                swap(index, parentIndex);
-                index = parentIndex;
-            } else {
-                break;
-            }
-        }
-    }
-
-    private void moveDown(int index) {
-        while (true) {
-            int leftChild = 2 * index + 1;
-            int rightChild = 2 * index + 2;
-            int biggest = index;
-
-            if (leftChild < heap.size() && isMoreUrgent(heap.get(leftChild), heap.get(biggest))) {
-                biggest = leftChild;
-            }
-            if (rightChild < heap.size() && isMoreUrgent(heap.get(rightChild), heap.get(biggest))) {
-                biggest = rightChild;
-            }
-
-            if (biggest != index) {
-                swap(index, biggest);
-                index = biggest;
-            } else {
-                break;
-            }
-        }
-    }
-
-    private boolean isMoreUrgent(Incident a, Incident b) {
-        if (a.getSeverity() != b.getSeverity()) {
-            return a.getSeverity() > b.getSeverity();
-        }
-        return a.getId() < b.getId();
-    }
-
-    private void swap(int i, int j) {
-        Incident temp = heap.get(i);
-        heap.set(i, heap.get(j));
-        heap.set(j, temp);
     }
 }
