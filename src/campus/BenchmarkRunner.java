@@ -12,15 +12,15 @@ public class BenchmarkRunner {
             );
         }
 
-        // Start
+        
         long startTime = System.nanoTime();
 
-        // Run
+        
         algorithm.run();
 
         long endTime = System.nanoTime();
 
-        // Result
+        
         long elapsedTime = endTime - startTime;
 
         System.out.println(
@@ -31,7 +31,7 @@ public class BenchmarkRunner {
         return elapsedTime;
     }
 
-    // Convert
+
     public static double toMilliseconds(long nanoseconds) {
         return nanoseconds / 1_000_000.0;
     }
