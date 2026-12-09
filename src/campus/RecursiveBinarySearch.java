@@ -2,31 +2,25 @@ package campus;
 
 public class RecursiveBinarySearch {
 
-    public static int search(int[] array, int target) {
-        if (array == null || array.length == 0) {
+    public static int search(
+        int[] array, int target, int low, int high) {
+
+        if (low > high) {
             return -1;
         }
 
-        return binarySearch(array, target, 0, array.length - 1);
-    }
-
-    private static int binarySearch(
-            int[] array, int target, int left, int right) {
-
-        if (left > right) {
-            return -1;
-        }
-
-        int middle = left + (right - left) / 2;
+        int middle = low + (high - low) / 2;
 
         if (array[middle] == target) {
             return middle;
         }
 
         if (target < array[middle]) {
-            return binarySearch(array, target, left, middle - 1);
+            return search(
+                array, target, low, middle - 1);
         }
 
-        return binarySearch(array, target, middle + 1, right);
+        return search(
+            array, target, middle + 1, high);
     }
 }

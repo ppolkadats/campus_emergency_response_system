@@ -7,59 +7,45 @@ public class MergeSort {
             return;
         }
 
-        mergeSort(array, 0, array.length - 1);
-    }
+        int middle = array.length / 2;
 
-    // Divide
-    private static void mergeSort(int[] array, int left, int right) {
-        if (left < right) {
-            int middle = left + (right - left) / 2;
+        int[] left = new int[middle];
+        int[] right = new int[array.length - middle];
 
-            mergeSort(array, left, middle);
-            mergeSort(array, middle + 1, right);
-
-            // Merge
-            merge(array, left, middle, right);
+        for (int i = 0; i < middle; i++) {
+            left[i] = array[i];
         }
+
+        for (int i = middle; i < array.length; i++) {
+            right[i - middle] = array[i];
+        }
+
+        sort(left);
+        sort(right);
+
+        merge(array, left, right);
     }
 
-    // Combine
     private static void merge(
-            int[] array, int left, int middle, int right) {
+        int[] array, int[] left, int[] right) {
 
-        int n1 = middle - left + 1;
-        int n2 = right - middle;
+        int i = 0, j = 0, k = 0;
 
-        int[] leftArray = new int[n1];
-        int[] rightArray = new int[n2];
-
-        // Copy
-        for (int i = 0; i < n1; i++) {
-            leftArray[i] = array[left + i];
-        }
-
-        for (int j = 0; j < n2; j++) {
-            rightArray[j] = array[middle + 1 + j];
-        }
-
-        int i = 0, j = 0, k = left;
-
-        // Compare
-        while (i < n1 && j < n2) {
-            if (leftArray[i] <= rightArray[j]) {
-                array[k++] = leftArray[i++];
+        while (i < left.length && j < right.length) {
+            if (left[i] <= right[j]) {
+                array[k++] = left[i++];
             } else {
-                array[k++] = rightArray[j++];
+                array[k++] = right[j++];
             }
         }
 
-        // Remaining
-        while (i < n1) {
-            array[k++] = leftArray[i++];
+        while (i < left.length) {
+            array[k++] = left[i++];
         }
 
-        while (j < n2) {
-            array[k++] = rightArray[j++];
+        while (j < right.length) {
+            array[k++] = right[j++];
         }
     }
 }
+
