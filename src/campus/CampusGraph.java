@@ -10,7 +10,6 @@ public class CampusGraph {
         adjacencyList = new LinkedHashMap<>();
     }
 
-    // Magdugang og bag-ong campus location
     public void addLocation(CampusLocation location) {
         if (location == null) {
             throw new IllegalArgumentException(
@@ -21,7 +20,6 @@ public class CampusGraph {
         adjacencyList.putIfAbsent(location, new ArrayList<>());
     }
 
-    // Connect two locations by road.
     public void addRoad(
         CampusLocation from,
         CampusLocation to,
@@ -57,7 +55,6 @@ public class CampusGraph {
         );
     }
 
-    // Kuhaon ang tanang campus locations
     public Set<CampusLocation> getLocations() {
         return Collections.unmodifiableSet(
             adjacencyList.keySet()

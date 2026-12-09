@@ -23,17 +23,14 @@ public class Edge {
         this.distance = distance;
     }
 
-    // Kuhaon ang destination location
     public CampusLocation getDestination() {
         return destination;
     }
 
-    // Kuhaon ang distance
     public int getDistance() {
         return distance;
     }
 
-    // Ipakita ang destination ug distance
     @Override
     public String toString() {
         return destination + " (" + distance + ")";

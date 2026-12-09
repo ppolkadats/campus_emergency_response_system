@@ -4,13 +4,11 @@ import java.util.*;
 
 public class BreadthFirstSearch {
 
-    // Pangitaon ang route nga pinakagamay og edges gamit ang BFS
     public static List<CampusLocation> findShortestRoute(
             CampusGraph graph,
             CampusLocation start,
             CampusLocation destination) {
 
-        // I check kung valid ang locations
         if (graph == null || start == null || destination == null) {
             return Collections.emptyList();
         }
@@ -20,7 +18,6 @@ public class BreadthFirstSearch {
             return Collections.emptyList();
         }
 
-        // Kung parehas ang starting ug destination
         if (start.equals(destination)) {
             return new ArrayList<>(Arrays.asList(start));
         }
@@ -28,7 +25,6 @@ public class BreadthFirstSearch {
         Queue<CampusLocation> queue = new LinkedList<>();
         Set<CampusLocation> visited = new HashSet<>();
 
-        // I record ang previous location para ma build ang route
         Map<CampusLocation, CampusLocation> previous = new HashMap<>();
 
         queue.add(start);
@@ -58,7 +54,6 @@ public class BreadthFirstSearch {
         return Collections.emptyList();
     }
 
-    // I reconstruct ang route gikan sa destination padung sa start
     private static List<CampusLocation> buildPath(
             Map<CampusLocation, CampusLocation> previous,
             CampusLocation start,
