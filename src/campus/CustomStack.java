@@ -3,7 +3,6 @@ package campus;
 public class CustomStack {
     
     private String[] actions = new String[10];
-    
     private int top = -1;
 
     public void push(String action) {
