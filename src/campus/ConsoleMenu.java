@@ -51,7 +51,7 @@ public class ConsoleMenu {
         while (running) {
 
             System.out.println("\n========================================");
-            System.out.println("|  CAMPUS EMERGENCY RESPONSE SYSTEM   |");
+            System.out.println("|   CAMPUS EMERGENCY RESPONSE SYSTEM   |");
             System.out.println("========================================");
             System.out.println("1. Report Incident");
             System.out.println("2. View Incidents");
