@@ -3,7 +3,7 @@ package campus;
 import java.util.ArrayList;
 import java.util.NoSuchElementException;
 
-public class IncidentHeap {
+public class IncidentHeapTest {
 
     private ArrayList<Incident> heap;
 
