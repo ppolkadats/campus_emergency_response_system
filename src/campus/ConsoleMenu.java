@@ -1,4 +1,3 @@
-
 package campus;
 
 import java.util.Scanner;
@@ -59,6 +58,8 @@ public class ConsoleMenu {
             System.out.println("4. View Resources");
             System.out.println("5. View Action History");
             System.out.println("6. Search Incident by ID");
+            System.out.println("7. Sort Incidents (Bubble Sort)");
+            System.out.println("8. Sort Incidents (Selection Sort)");
             System.out.println("0. Exit");
             System.out.print("Enter your choice: ");
 
@@ -89,6 +90,13 @@ public class ConsoleMenu {
 
                 case "6":
                     SearchIncident();
+                    break;
+                case "7":
+                        sortIncidentsBubble();
+                        break;
+
+                case "8":
+                     sortIncidentsSelection();
                     break;
 
                 case "0":
@@ -268,7 +276,7 @@ public class ConsoleMenu {
 
         if (result != null) {
             System.out.println("Incident found:");
-            System.out.println("ID: " + result.getId());
+            System.out.println("\nID: " + result.getId());
             System.out.println("Description: " + result.getDescription());
             System.out.println("Severity: " + result.getSeverity());
             System.out.println("Location: " + result.getLocation());
@@ -281,7 +289,78 @@ public class ConsoleMenu {
     }
 
 
+        public void sortIncidentsBubble() {
+            System.out.println("\n===== BUBBLE SORT INCIDENTS =====");
 
+            if (incidents.isEmpty()) {
+                System.out.println("No incidents to sort.");
+                return;
+            }
+
+            // Bubble sort by severity
+            BubbleSort.sortBySeverity(incidents);
+
+            System.out.println("Incidents sorted by severity successfully!");
+
+            for (Incident incident : incidents) {
+                System.out.println("\nID: " + incident.getId());
+                System.out.println("Description: " + incident.getDescription());
+                System.out.println("Severity: " + incident.getSeverity());
+                System.out.println("Location: " + incident.getLocation());
+                System.out.println("Status: " + incident.getStatus()); 
+
+
+            }
+        }
+            // Sort incidents using selection sort
+        public void sortIncidentsSelection() {
+            System.out.println("\n===== SELECTION SORT INCIDENTS =====");
+
+            if (incidents.isEmpty()) {
+                System.out.println("No incidents to sort.");
+                return;
+            }
+
+            // Selection sort by severity
+            SelectionSort.sortBySeverity(incidents);
+
+            System.out.println("Incidents sorted by severity successfully!");
+
+            for (Incident incident : incidents) {
+                System.out.println("\nID: " + incident.getId());
+                System.out.println("Description: " + incident.getDescription());
+                System.out.println("Severity: " + incident.getSeverity());
+                System.out.println("Location: " + incident.getLocation());
+                System.out.println("Status: " + incident.getStatus()); 
+         
+            }
+        }
+
+
+
+    /*  // Sort incidents by ID using Selection Sort
+    public static void sortById(ArrayList<Incident> incidents) {
+
+        int n = incidents.size();
+
+        for (int i = 0; i < n - 1; i++) {
+
+            int minIndex = i;
+
+            for (int j = i + 1; j < n; j++) {
+
+                if (incidents.get(j).getId() <
+                    incidents.get(minIndex).getId()) {
+
+                    minIndex = j;
+                }
+            }
+
+            Incident temp = incidents.get(i);
+            incidents.set(i, incidents.get(minIndex));
+            incidents.set(minIndex, temp);
+        }
+    }*/
 
 
 }
