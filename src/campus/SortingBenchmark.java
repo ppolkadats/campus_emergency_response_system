@@ -42,7 +42,7 @@ public class SortingBenchmark {
         }
 
         System.out.println("\n======================================");
-        System.out.println("       BENCHMARK COMPLETED");
+        System.out.println("       BENCHMARK COMPLETED"     );
         System.out.println("======================================");
     }
 
