@@ -36,3 +36,33 @@ This system records reported incidents, prioritizes emergency cases, manages res
 ## Project Status
 
 Currently under development as a final project.
+
+## How to Run the Program
+
+To run our project, make sure Java JDK 11 or later is installed on your computer. We used Visual Studio Code to make and test our Java program.
+
+### Steps
+
+1. Download or clone our GitHub repository.
+2. Open the project folder in Visual Studio Code.
+3. Open the terminal in VS Code.
+4. Compile the Java files using this command:
+
+```powershell
+javac -d manual-build src/campus/*.java
+```
+
+5. After compiling, run the program:
+
+```powershell
+java -cp manual-build campus.Main
+```
+
+6. The main menu will appear. Enter the number of the option you want to use.
+
+### Notes
+
+- Make sure Java is installed properly.
+- Run the commands inside the main project folder.
+- Save your Java files before compiling.
+- Our system runs through the terminal.
