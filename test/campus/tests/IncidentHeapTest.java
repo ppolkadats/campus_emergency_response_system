@@ -23,10 +23,10 @@ public class IncidentHeapTest {
 
     private static void testNormalPriorityOrder() {
         IncidentHeap heap = new IncidentHeap();
-        Incident i1 = new Incident(101, "Broken window", 2, "Library");
-        Incident i2 = new Incident(102, "Chemical spill", 5, "Science Lab");
-        Incident i3 = new Incident(103, "Sprained ankle", 3, "Gym");
-        Incident i4 = new Incident(104, "Gas leak", 5, "Canteen");
+        Incident i1 = new Incident(101, "Broken window", 4, "Library");
+        Incident i2 = new Incident(102, "Chemical spill", 1, "Science Lab");
+        Incident i3 = new Incident(103, "Sprained ankle", 2, "Gym");
+        Incident i4 = new Incident(104, "Gas leak", 1, "Canteen");
 
         heap.insert(i1);
         heap.insert(i2);
@@ -34,11 +34,11 @@ public class IncidentHeapTest {
         heap.insert(i4);
 
         check(heap.size() == 4, "Normal: size should be 4");
-        check(heap.peek().getId() == 102, "Normal: peek should return ID 102 (severity 5, lower ID)");
+        check(heap.peek().getId() == 102, "Normal: peek should return ID 102 (severity 1, lower ID)");
         check(heap.extractMax().getId() == 102, "Normal: 1st extract should be 102");
-        check(heap.extractMax().getId() == 104, "Normal: 2nd extract should be 104 (severity 5 tie-breaker)");
-        check(heap.extractMax().getId() == 103, "Normal: 3rd extract should be 103 (severity 3)");
-        check(heap.extractMax().getId() == 101, "Normal: 4th extract should be 101 (severity 2)");
+        check(heap.extractMax().getId() == 104, "Normal: 2nd extract should be 104 (severity 1 tie-breaker)");
+        check(heap.extractMax().getId() == 103, "Normal: 3rd extract should be 103 (severity 2)");
+        check(heap.extractMax().getId() == 101, "Normal: 4th extract should be 101 (severity 4)");
         check(heap.isEmpty(), "Normal: heap should be empty after all extracts");
     }
 

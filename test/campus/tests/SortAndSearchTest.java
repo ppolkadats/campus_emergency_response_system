@@ -59,7 +59,7 @@ public class SortAndSearchTest {
         check(IterativeBinarySearch.searchById(emptySorted, 101) == -1, "Boundary: searching empty array returns -1");
 
         // Single-item array
-        Incident[] single = { new Incident(201, "Gas leak", 5, "Science Lab") };
+        Incident[] single = { new Incident(201, "Gas leak", 1, "Science Lab") };
         Incident[] singleSorted = InsertionSort.sortById(single);
         check(singleSorted.length == 1 && singleSorted[0].getId() == 201, "Boundary: single-item sort works");
         check(IterativeBinarySearch.searchById(singleSorted, 201) == 0, "Boundary: single-item search finds index 0");
@@ -88,7 +88,7 @@ public class SortAndSearchTest {
 
         // Check if binary search blocks an unsorted array
         Incident[] notSorted = {
-            new Incident(305, "Fire alarm", 5, "Library"),
+            new Incident(305, "Fire alarm", 1, "Library"),
             new Incident(301, "Broken window", 2, "Room 101")
         };
         boolean unsortedSearchThrew = false;
