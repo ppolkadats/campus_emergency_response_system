@@ -4,70 +4,145 @@
 **Subject:** Data Structures and Algorithms  
 **Member:** Paul Mcartney Gabison
 
-## Introduction
+## 1. Introduction
 
-For my part in our project, I used different data structures and algorithms to manage emergency incidents. This report explains their time and space complexity using Big-O notation.
+For my part in our project, I implemented different data structures and algorithms to help manage emergency incidents on campus.
 
-Big-O notation helps us understand how the performance of an algorithm changes when the amount of data increases.
+This report explains their time and space complexities using **Big-O notation**.
 
-## Algorithms and Data Structures
+Big-O notation helps us understand how an algorithm's performance changes when the amount of data increases.
+
+## 2. Time and Space Complexity Summary
 
 | Algorithm / Structure | Operation | Time Complexity | Auxiliary Space |
 |---|---|---|---|
-| Custom Stack | Push and Pop | O(1) amortized for push, O(1) for pop | O(1) per operation, excluding array growth |
-| Custom Linked List | Add event at the end | O(1) | O(1) per insertion |
-| Sequential Search | Search incident by ID | O(n) worst case | O(1) |
-| Bubble Sort | Sort incidents by severity | O(n²) worst case | O(1) |
-| Selection Sort | Sort incidents by severity | O(n²) | O(1) |
+| Custom Stack | Push | O(1) amortized; O(n) worst case during resizing | O(1) normally; O(n) during resizing |
+| Custom Stack | Pop | O(1) | O(1) |
+| Custom Linked List | Add event at the end | O(1) with a tail reference | O(1) per insertion |
+| Custom Linked List | Display timeline | O(n) | O(1) |
+| Sequential Search | Search incident by ID | O(1) best; O(n) average/worst | O(1) |
+| Bubble Sort | Sort incidents by severity | O(n) best with early stop; O(n²) average/worst | O(1) |
+| Selection Sort | Sort incidents by severity | O(n²) best/average/worst | O(1) |
 
-## 1. Custom Stack
+**Note:** Here, `n` represents the number of incidents, actions, or timeline events being processed. Auxiliary space means extra memory used by an operation, not the total memory used to store all records.
 
-I used a custom Stack to store the history of actions made in the system.
+## 3. Custom Stack
 
-The Stack follows the Last In, First Out (LIFO) principle. This means the newest action is the first one removed.
+I used a custom Stack to store the history of actions performed in the system.
 
-Push and Pop usually take O(1) time. Since my Stack uses a dynamic array, Push may sometimes take O(n) when the array needs to grow.
+The Stack follows the **Last In, First Out (LIFO)** principle. This means the newest action is the first one removed.
 
-## 2. Custom Linked List
+**Time Complexity:**
 
-I used a custom Linked List to store the timeline of each incident.
+- Push: O(1) amortized
+- Pop: O(1)
+- Worst-case Push: O(n) if the internal array needs resizing
 
-Each event is connected to the next event using nodes.
+**Space Complexity:** The entire Stack requires O(n) storage for n actions. A normal Push or Pop operation requires O(1) auxiliary space, but resizing may temporarily require O(n) extra memory.
 
-Adding a new event takes O(1) time because the list keeps a reference to its last node.
+**Simple Explanation:**
 
-## 3. Sequential Search
+The Stack works like a pile of plates. When we add a new plate, we put it on top. When we remove a plate, we take the top one first.
 
-I used Sequential Search to find incidents by their ID.
+In our project, the newest action is added to the Stack.
 
-The algorithm checks incidents one by one until the matching ID is found.
+## 4. Custom Linked List
 
-- Best case: O(1), when the incident is first.
-- Worst case: O(n), when the incident is last or missing.
-- Auxiliary space: O(1).
+I used a custom Linked List to store the timeline of each reported incident.
 
-## 4. Bubble Sort
+Each event is stored inside a node connected to the next node.
 
-I used Bubble Sort to arrange incidents according to severity.
+**Time Complexity:**
 
-It compares two neighboring incidents and swaps them when they are in the wrong order.
+- Adding an event: O(1), when the list maintains a reference to its last node
+- Displaying all events: O(n)
 
-- Best case: O(n), when the list is already sorted and the algorithm uses an early-stop check.
-- Worst case: O(n²).
-- Auxiliary space: O(1).
+**Space Complexity:** Each new event requires O(1) additional storage. Storing n timeline events requires O(n) total memory.
 
-## 5. Selection Sort
+**Simple Explanation:**
+
+A Linked List is like a chain. Every part connects to the next part.
+
+In our system, the timeline records events such as when an incident was reported, dispatched, and resolved.
+
+## 5. Sequential Search
+
+I used Sequential Search to find incidents using their IDs.
+
+The algorithm checks each incident one by one until it finds the matching ID.
+
+**Time Complexity:**
+
+- Best case: O(1)
+- Average case: O(n)
+- Worst case: O(n)
+
+**Auxiliary Space:** O(1)
+
+**Simple Explanation:**
+
+Imagine looking for a student's name on an attendance sheet. You check each name until you find the person you're looking for.
+
+Our program does the same thing when searching for an incident ID.
+
+## 6. Bubble Sort
+
+I used Bubble Sort to arrange incidents according to their severity levels.
+
+Bubble Sort compares neighboring incidents and swaps them if they are in the wrong order.
+
+**Time Complexity:**
+
+- Best case: O(n), if the implementation uses an early-stop check
+- Average case: O(n²)
+- Worst case: O(n²)
+
+**Auxiliary Space:** O(1)
+
+**Simple Explanation:**
+
+Bubble Sort compares two neighboring items repeatedly until the items are arranged correctly.
+
+In our project, incidents with lower severity numbers have higher priority. For example, severity 1 represents a Critical emergency.
+
+**Note:** If the implementation does not use an early-stop check, its best-case time complexity may also be O(n²).
+
+## 7. Selection Sort
 
 I used Selection Sort to arrange incidents according to severity.
 
-It searches for the incident with the lowest severity number and places it in the correct position.
+Selection Sort searches the remaining unsorted items for the lowest severity number and places that incident in its correct position.
 
-- Best case: O(n²).
-- Worst case: O(n²).
-- Auxiliary space: O(1).
+**Time Complexity:**
 
-## Conclusion
+- Best case: O(n²)
+- Average case: O(n²)
+- Worst case: O(n²)
 
-I learned that different algorithms can give the same result but perform their operations differently. For example, Bubble Sort and Selection Sort both arrange incidents by severity, but they use different steps.
+**Auxiliary Space:** O(1)
 
-These algorithms helped me understand how data structures and algorithms can be used in an emergency response system.
+**Simple Explanation:**
+
+Imagine arranging students by height. You look for the shortest remaining student and place them in the next correct position.
+
+Selection Sort follows a similar process, but our system uses incident severity instead of height.
+
+## 8. Comparison of Bubble Sort and Selection Sort
+
+Both Bubble Sort and Selection Sort can arrange incidents by severity.
+
+However, they use different approaches.
+
+**Bubble Sort** compares neighboring incidents and swaps them repeatedly.
+
+**Selection Sort** finds the lowest severity number in the remaining unsorted portion and places it in the next correct position.
+
+Both algorithms have O(n²) average and worst-case time complexity.
+
+## 9. Conclusion
+
+Through this project, I learned that different algorithms can produce the same result but perform their operations differently.
+
+The Custom Stack and Linked List helped us organize action history and incident timelines. Sequential Search helped us find incidents, while Bubble Sort and Selection Sort helped us arrange incidents according to severity.
+
+This project helped me understand how Data Structures and Algorithms can be applied to a campus emergency response system.
