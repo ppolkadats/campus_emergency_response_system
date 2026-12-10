@@ -2,17 +2,30 @@ package campus;
 
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.List;
 
 public class ConsoleMenu {
 
     private final Scanner scanner = new Scanner(System.in);
 
     // Lists for storing our records
-        private final CustomStack actionHistory = new CustomStack();
+    private final CustomStack actionHistory = new CustomStack();
     private final ArrayList<Incident> incidents = new ArrayList<>();
     private final ArrayList<Responder> responderList = new ArrayList<>();
     private final ArrayList<Resource> resourceList = new ArrayList<>();
-   
+
+    // Charles's manager uses the Queue, Heap, and BST
+    private final IncidentManager incidentManager = new IncidentManager();
+
+    // Remember which responder handled each incident
+    private final Map<Integer, Responder> assignedResponders = new HashMap<>();
+
+    // Athena's campus Graph and list of campus locations
+    private final CampusGraph campusGraph = new CampusGraph();
+    private final ArrayList<CampusLocation> campusLocations = new ArrayList<>();
+
 
     // Constructor - adds sample data
     public ConsoleMenu() {
@@ -40,6 +53,9 @@ public class ConsoleMenu {
         resourceList.add(new Resource(
             203, "Emergency Radio", 8
         ));
+
+        // Create Athena's campus map when the program starts
+        setupCampusGraph();
     }
 
     // Displays the main menu
@@ -60,8 +76,20 @@ public class ConsoleMenu {
             System.out.println("6. Search Incident by ID");
             System.out.println("7. Sort Incidents (Bubble Sort)");
             System.out.println("8. Sort Incidents (Selection Sort)");
-            System.out.println("0. Exit");
-            System.out.print("Enter your choice: ");
+
+            System.out.println("\n---- EMERGENCY MANAGEMENT ----");
+            System.out.println("\n9. View Incoming Queue");
+            System.out.println("10. Prioritize Incoming Incidents");
+            System.out.println("11. Dispatch Responder");
+            System.out.println("12. Resolve Incident");
+
+            System.out.println("\n---- CAMPUS NAVIGATION ----");
+            System.out.println("\n13. View Campus Map and Locations");
+            System.out.println("14. BFS Route (Fewest Roads)");
+            System.out.println("15. DFS Traversal");
+            System.out.println("16. Recommend Emergency Route");
+            System.out.println("\n0. Exit");
+            System.out.print("\nEnter your choice: ");
 
             String choice = scanner.nextLine().trim();
 
@@ -97,6 +125,38 @@ public class ConsoleMenu {
 
                 case "8":
                      sortIncidentsSelection();
+                    break;
+
+                case "9":
+                    viewIncomingIncidents();
+                    break;
+
+                case "10":
+                    prioritizeIncidents();
+                    break;
+
+                case "11":
+                    dispatchResponder();
+                    break;
+
+                case "12":
+                    resolveIncident();
+                    break;
+
+                case "13":
+                    viewCampusMap();
+                    break;
+
+                case "14":
+                    findRouteBFS();
+                    break;
+
+                case "15":
+                    traverseCampusDFS();
+                    break;
+
+                case "16":
+                    recommendEmergencyRoute();
                     break;
 
                 case "0":
@@ -166,13 +226,20 @@ public class ConsoleMenu {
         Incident newIncident = new Incident(
             id, description, severity, location);
 
-        newIncident.addTimelineEvent("Incident Reported");
+        try {
+            // Send the incident to Charles's Queue and BST
+            incidentManager.reportIncident(newIncident);
 
-        incidents.add(newIncident);
+            // Keep the incident in our list for searching and sorting
+            newIncident.addTimelineEvent("Incident Reported");
+            incidents.add(newIncident);
 
-        actionHistory.push("Reported incident #" + id);
+            actionHistory.push("\nReported incident #" + id);
 
-        System.out.println("Incident reported successfully!");
+            System.out.println("Incident reported successfully!");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Cannot report incident: " + e.getMessage());
+        }
     }
 
     // Displays all reported incidents
@@ -186,7 +253,7 @@ public class ConsoleMenu {
 
             for (Incident incident : incidents) {
 
-                System.out.println("ID: " + incident.getId());
+                System.out.println("\nID: " + incident.getId());
                 System.out.println("Description: "
                         + incident.getDescription());
                 System.out.println("Severity: "
@@ -196,7 +263,7 @@ public class ConsoleMenu {
                 System.out.println("Status: "
                         + incident.getStatus());
 
-                     incident.displayTimeline();   
+                     incident.displayTimeline();
                 System.out.println("-------------------------");
             }
         }
@@ -263,7 +330,7 @@ public class ConsoleMenu {
 
     public void SearchIncident() {
         System.out.println("\n===== SEARCH INCIDENT =====");
-        
+
         System.out.print("Enter incident ID to search: ");
         int id = readNumber();
 
@@ -281,7 +348,7 @@ public class ConsoleMenu {
             System.out.println("Severity: " + result.getSeverity());
             System.out.println("Location: " + result.getLocation());
             System.out.println("Status: " + result.getStatus());
-           
+
             result.displayTimeline();
         } else {
             System.out.println("No incident found with ID: " + id);
@@ -307,7 +374,7 @@ public class ConsoleMenu {
                 System.out.println("Description: " + incident.getDescription());
                 System.out.println("Severity: " + incident.getSeverity());
                 System.out.println("Location: " + incident.getLocation());
-                System.out.println("Status: " + incident.getStatus()); 
+                System.out.println("Status: " + incident.getStatus());
 
 
             }
@@ -331,12 +398,261 @@ public class ConsoleMenu {
                 System.out.println("Description: " + incident.getDescription());
                 System.out.println("Severity: " + incident.getSeverity());
                 System.out.println("Location: " + incident.getLocation());
-                System.out.println("Status: " + incident.getStatus()); 
-         
+                System.out.println("Status: " + incident.getStatus());
+
             }
         }
 
 
+
+    // View incidents waiting in the FIFO Queue
+    public void viewIncomingIncidents() {
+        System.out.println("\n===== INCOMING INCIDENT QUEUE =====");
+
+        Incident[] incoming = incidentManager.getIncomingQueue().toArray();
+
+        if (incoming.length == 0) {
+            System.out.println("No incoming incidents in the queue.");
+            return;
+        }
+
+        for (Incident incident : incoming) {
+            System.out.println("ID: " + incident.getId()
+                    + " | Severity: " + incident.getSeverity()
+                    + " | " + incident.getDescription());
+        }
+    }
+
+    // Move incoming incidents into the Priority Heap
+    public void prioritizeIncidents() {
+        System.out.println("\n===== PRIORITIZE INCIDENTS =====");
+
+        int moved = incidentManager.prioritizeAllIncoming();
+
+        System.out.println("Moved " + moved + " incident(s) from Queue to Heap.");
+        System.out.println("Waiting for dispatch: " + incidentManager.getWaitingCount());
+
+        if (incidentManager.getWaitingCount() > 0) {
+            Incident next = incidentManager.getPriorityHeap().peek();
+
+            System.out.println("Most urgent: ID " + next.getId()
+                    + " (Severity " + next.getSeverity() + ")");
+        }
+
+        if (moved > 0) {
+            actionHistory.push("Prioritized " + moved + " incoming incident(s)");
+        }
+    }
+
+    // Dispatch the most urgent incident to an available responder
+    public void dispatchResponder() {
+        System.out.println("\n===== DISPATCH RESPONDER =====");
+
+        if (incidentManager.getWaitingCount() == 0) {
+            System.out.println("No prioritized incidents. Choose Option 10 first.");
+            return;
+        }
+
+        viewResponders();
+
+        System.out.print("Enter available responder ID: ");
+        int responderId = readNumber();
+
+        if (responderId <= 0) {
+            System.out.println("Invalid responder ID!");
+            return;
+        }
+
+        Responder chosen = null;
+
+        for (Responder responder : responderList) {
+            if (responder.getId() == responderId) {
+                chosen = responder;
+                break;
+            }
+        }
+
+        if (chosen == null) {
+            System.out.println("Responder not found.");
+            return;
+        }
+
+        try {
+            Incident dispatched = incidentManager.dispatchNextIncident(chosen);
+
+            assignedResponders.put(dispatched.getId(), chosen);
+
+            chosen.setLocation(dispatched.getLocation());
+
+            dispatched.addTimelineEvent("Dispatched to " + chosen.getName());
+
+            actionHistory.push("Dispatched incident #" + dispatched.getId()
+                    + " to " + chosen.getName());
+
+            System.out.println("Incident #" + dispatched.getId()
+                    + " dispatched to " + chosen.getName() + "!");
+
+        } catch (IllegalArgumentException | IllegalStateException
+                | java.util.NoSuchElementException e) {
+
+            System.out.println("Dispatch failed: " + e.getMessage());
+        }
+    }
+
+    // Resolve an incident and free its assigned responder
+    public void resolveIncident() {
+        System.out.println("\n===== RESOLVE INCIDENT =====");
+
+        System.out.print("Enter incident ID to resolve: ");
+        int id = readNumber();
+
+        if (id <= 0) {
+            System.out.println("Invalid incident ID!");
+            return;
+        }
+
+        Responder assigned = assignedResponders.get(id);
+
+        if (assigned == null) {
+            System.out.println("No dispatched responder was recorded for this incident.");
+            return;
+        }
+
+        try {
+            Incident resolved = incidentManager.resolveIncident(id, assigned);
+
+            resolved.addTimelineEvent("Incident Resolved");
+
+            actionHistory.push("Resolved incident #" + id);
+
+            assignedResponders.remove(id);
+
+            System.out.println("Incident #" + id + " resolved successfully!");
+
+        } catch (IllegalStateException | java.util.NoSuchElementException e) {
+            System.out.println("Cannot resolve incident: " + e.getMessage());
+        }
+    }
+
+
+    // Create campus locations and connect them using Athena's Graph
+    private void setupCampusGraph() {
+        CampusLocation library = new CampusLocation("Library");
+        CampusLocation canteen = new CampusLocation("Canteen");
+        CampusLocation computerLab = new CampusLocation("Computer Laboratory");
+        CampusLocation gymnasium = new CampusLocation("Gymnasium");
+        CampusLocation admin = new CampusLocation("Administration Building");
+
+        campusLocations.add(library);
+        campusLocations.add(canteen);
+        campusLocations.add(computerLab);
+        campusLocations.add(gymnasium);
+        campusLocations.add(admin);
+
+        // Use the same roads and distances from CampusGraphDemo.java
+        campusGraph.addRoad(library, canteen, 100);
+        campusGraph.addRoad(library, admin, 300);
+        campusGraph.addRoad(canteen, computerLab, 150);
+        campusGraph.addRoad(computerLab, gymnasium, 200);
+        campusGraph.addRoad(gymnasium, admin, 120);
+    }
+
+    // View the campus roads and available locations
+    public void viewCampusMap() {
+        System.out.println("\n===== CAMPUS MAP =====");
+        campusGraph.displayGraph();
+
+        System.out.println("\n===== CAMPUS LOCATIONS =====");
+        showCampusLocations();
+    }
+
+    // Print numbered locations so the user can choose one
+    private void showCampusLocations() {
+        for (int i = 0; i < campusLocations.size(); i++) {
+            System.out.println((i + 1) + ". " + campusLocations.get(i));
+        }
+    }
+
+    // Read a location number and return the selected location
+    private CampusLocation chooseCampusLocation(String message) {
+        System.out.println("\nAvailable campus locations:");
+        showCampusLocations();
+        System.out.print(message);
+        int choice = readNumber();
+
+        if (choice < 1 || choice > campusLocations.size()) {
+            System.out.println("Invalid campus location. Please choose 1 to "
+                    + campusLocations.size() + ".");
+            return null;
+        }
+
+        return campusLocations.get(choice - 1);
+    }
+
+    // Find a route with the fewest road connections using BFS
+    public void findRouteBFS() {
+        System.out.println("\n===== BFS ROUTE =====");
+
+        CampusLocation start = chooseCampusLocation("Enter starting location number: ");
+        if (start == null) {
+            return;
+        }
+
+        CampusLocation goal = chooseCampusLocation("\nEnter destination number: ");
+        if (goal == null) {
+            return;
+        }
+
+        List<CampusLocation> route = BreadthFirstSearch.findShortestRoute(
+                campusGraph, start, goal);
+
+        if (route == null || route.isEmpty()) {
+            System.out.println("No route found.");
+        } else {
+            System.out.println("BFS Route: " + route);
+            System.out.println("Number of roads: " + (route.size() - 1));
+        }
+    }
+
+    // Use DFS to visit reachable campus locations
+    public void traverseCampusDFS() {
+        System.out.println("\n===== DFS TRAVERSAL =====");
+
+        CampusLocation start = chooseCampusLocation("Enter starting location number: ");
+        if (start == null) {
+            return;
+        }
+
+        List<CampusLocation> visited = DepthFirstSearch.findReachableLocations(
+                campusGraph, start);
+
+        System.out.println("Locations reachable from " + start + ":");
+        if (visited == null || visited.isEmpty()) {
+            System.out.println("No reachable locations found.");
+        } else {
+            System.out.println(visited);
+        }
+    }
+
+    // Recommend a route by total road distance using PriorityQueue
+    public void recommendEmergencyRoute() {
+        System.out.println("\n===== RECOMMEND EMERGENCY ROUTE =====");
+
+        CampusLocation start = chooseCampusLocation("Enter starting location number: ");
+        if (start == null) {
+            return;
+        }
+
+        CampusLocation goal = chooseCampusLocation("Enter destination number: ");
+        if (goal == null) {
+            return;
+        }
+
+        // A zero heuristic makes Athena's algorithm use total road distance
+        Map<CampusLocation, Integer> heuristic = new HashMap<>();
+
+        RouteRecommender.recommendRoute(campusGraph, start, goal, heuristic);
+    }
 
     /*  // Sort incidents by ID using Selection Sort
     public static void sortById(ArrayList<Incident> incidents) {
