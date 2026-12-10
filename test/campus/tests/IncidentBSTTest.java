@@ -27,7 +27,7 @@ public class IncidentBSTTest {
 
         // Add incidents out of order by ID
         bst.insert(new Incident(105, "Power outage", 3, "Admin"));
-        bst.insert(new Incident(102, "Fire alarm", 5, "Library"));
+        bst.insert(new Incident(102, "Fire alarm", 1, "Library"));
         bst.insert(new Incident(108, "Broken lock", 2, "Lab 2"));
         bst.insert(new Incident(101, "Fainted student", 4, "Gym"));
         bst.insert(new Incident(103, "Water leak", 2, "Canteen"));
@@ -60,7 +60,7 @@ public class IncidentBSTTest {
         check(!bst.delete(101), "Boundary: delete on empty tree returns false");
 
         // Add one item (root) and remove it
-        bst.insert(new Incident(201, "Gas leak", 5, "Science Lab"));
+        bst.insert(new Incident(201, "Gas leak", 1, "Science Lab"));
         check(bst.size() == 1, "Boundary: size is 1 after single insert");
         check(bst.delete(201) && bst.isEmpty(), "Boundary: deleting root leaves tree empty");
 

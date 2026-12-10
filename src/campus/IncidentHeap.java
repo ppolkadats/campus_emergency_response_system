@@ -94,7 +94,7 @@ public class IncidentHeap {
 
     private boolean isMoreUrgent(Incident a, Incident b) {
         if (a.getSeverity() != b.getSeverity()) {
-            return a.getSeverity() > b.getSeverity();
+            return a.getSeverity() < b.getSeverity();
         }
         return a.getId() < b.getId();
     }

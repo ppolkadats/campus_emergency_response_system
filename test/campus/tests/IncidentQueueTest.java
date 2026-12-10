@@ -24,7 +24,7 @@ public class IncidentQueueTest {
     // 1. NORMAL CASE: First-In, First-Out order
     private static void testNormalFifoOrder() {
         IncidentQueue queue = new IncidentQueue();
-        Incident i1 = new Incident(101, "Fire alarm", 5, "Library");
+        Incident i1 = new Incident(101, "Fire alarm", 1, "Library");
         Incident i2 = new Incident(102, "Fainted student", 4, "Gym");
         Incident i3 = new Incident(103, "Broken lock", 2, "Lab 2");
 
