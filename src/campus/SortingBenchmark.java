@@ -1,6 +1,5 @@
 package campus;
 
-import java.util.Arrays;
 import java.util.Random;
 
 public class SortingBenchmark {
@@ -9,45 +8,51 @@ public class SortingBenchmark {
 
     public static void main(String[] args) {
 
-        int[] sizes = {1000, 10000, 50000};
+        int[] sizes = {1000, 5000, 10000};
+        String[] algorithms = {
+            "Bubble Sort",
+            "Selection Sort",
+            "Insertion Sort",
+            "Merge Sort",
+            "Quick Sort"
+        };
 
-        System.out.println("======================================");
-        System.out.println("       SORTING ALGORITHM BENCHMARK");
-        System.out.println("======================================");
+        System.out.println("==========================================");
+        System.out.println("        SORTING ALGORITHM BENCHMARK       ");
+        System.out.println("==========================================");
+        System.out.println("Input Condition: Random integers (0 - 99,999), seed = 42");
         System.out.println("Trials per algorithm: " + TRIALS);
 
         for (int size : sizes) {
 
-            // Generate one original dataset
+            // Generate one original dataset so all 5 algorithms use identical copies
             int[] original = generateData(size);
 
-            double mergeTime = benchmarkMerge(original);
-            double quickTime = benchmarkQuick(original);
-
             System.out.println("\nDATA SIZE: " + size);
-            System.out.printf(
-                "Merge Sort Average: %.4f ms%n", mergeTime
-            );
-            System.out.printf(
-                "Quick Sort Average: %.4f ms%n", quickTime
-            );
+            System.out.println("------------------------------------------");
 
-            if (mergeTime < quickTime) {
-                System.out.println("Faster Algorithm: Merge Sort");
-            } else if (quickTime < mergeTime) {
-                System.out.println("Faster Algorithm: Quick Sort");
-            } else {
-                System.out.println("Both have equal average time.");
+            String fastestName = "";
+            double fastestTime = Double.MAX_VALUE;
+
+            for (String name : algorithms) {
+                double avgTime = benchmarkAlgorithm(name, original);
+                System.out.printf("%-15s Average: %8.4f ms%n", name, avgTime);
+
+                if (avgTime < fastestTime) {
+                    fastestTime = avgTime;
+                    fastestName = name;
+                }
             }
+
+            System.out.println("Fastest Algorithm: " + fastestName);
         }
 
-        System.out.println("\n======================================");
-        System.out.println("       BENCHMARK COMPLETED"     );
-        System.out.println("======================================");
+        System.out.println("\n==========================================");
+        System.out.println("           BENCHMARK COMPLETED            ");
+        System.out.println("==========================================");
     }
 
     private static int[] generateData(int size) {
-
         int[] data = new int[size];
         Random random = new Random(42);
 
@@ -58,70 +63,52 @@ public class SortingBenchmark {
         return data;
     }
 
-    private static double benchmarkMerge(int[] original) {
-
-        // Warm-up
+    private static double benchmarkAlgorithm(String name, int[] original) {
+        // Warm-up run
         int[] warmup = original.clone();
-        MergeSort.sort(warmup);
+        runSort(name, warmup);
 
         long totalTime = 0;
 
         for (int i = 0; i < TRIALS; i++) {
-
             int[] copy = original.clone();
 
             long start = System.nanoTime();
-            MergeSort.sort(copy);
+            runSort(name, copy);
             long end = System.nanoTime();
 
             if (!isSorted(copy)) {
                 throw new IllegalStateException(
-                    "Merge Sort produced incorrect output."
+                    name + " produced incorrect output."
                 );
             }
 
-            totalTime += end - start;
+            totalTime += (end - start);
         }
 
         return totalTime / (double) TRIALS / 1_000_000.0;
     }
 
-    private static double benchmarkQuick(int[] original) {
-
-        // Warm-up
-        int[] warmup = original.clone();
-        QuickSort.sort(warmup);
-
-        long totalTime = 0;
-
-        for (int i = 0; i < TRIALS; i++) {
-
-            int[] copy = original.clone();
-
-            long start = System.nanoTime();
-            QuickSort.sort(copy);
-            long end = System.nanoTime();
-
-            if (!isSorted(copy)) {
-                throw new IllegalStateException(
-                    "Quick Sort produced incorrect output."
-                );
-            }
-
-            totalTime += end - start;
+    private static void runSort(String name, int[] array) {
+        if (name.equals("Bubble Sort")) {
+            BubbleSort.sort(array);
+        } else if (name.equals("Selection Sort")) {
+            SelectionSort.sort(array);
+        } else if (name.equals("Insertion Sort")) {
+            InsertionSort.sort(array);
+        } else if (name.equals("Merge Sort")) {
+            MergeSort.sort(array);
+        } else if (name.equals("Quick Sort")) {
+            QuickSort.sort(array);
         }
-
-        return totalTime / (double) TRIALS / 1_000_000.0;
     }
 
     private static boolean isSorted(int[] array) {
-
         for (int i = 1; i < array.length; i++) {
             if (array[i - 1] > array[i]) {
                 return false;
             }
         }
-
         return true;
     }
 }
